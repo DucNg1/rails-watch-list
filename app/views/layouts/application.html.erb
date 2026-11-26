@@ -24,6 +24,15 @@
   </head>
 
   <body>
+    <nav class="navbar-cinema">
+      <%= link_to root_path do %>
+        <%= image_tag "logo.png", height: 32, alt: "Logo" %>
+      <% end %>
+      <div>
+        <%= link_to "My lists", lists_path %>
+        <%= link_to "New list", new_list_path %>
+      </div>
+    </nav>
     <%= yield %>
   </body>
 </html>

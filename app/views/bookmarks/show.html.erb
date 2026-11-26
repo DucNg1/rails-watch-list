@@ -1,0 +1,14 @@
+<h1><%= @list.name %></h1>
+<%= link_to "Add a movie", new_list_bookmark_path(@list) %>
+
+<% @list.bookmarks.each do |bookmark| %>
+  <div>
+    <h3><%= bookmark.movie.title %></h3>
+    <p><%= bookmark.movie.overview %></p>
+    <p><em><%= bookmark.comment %></em></p>
+    <%= link_to "Delete", bookmark_path(bookmark),
+          data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+  </div>
+<% end %>
+
+<%= link_to "Back to lists", lists_path %>

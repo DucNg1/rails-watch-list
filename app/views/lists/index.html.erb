@@ -1,0 +1,20 @@
+<div class="hero" style="background-image: linear-gradient(rgba(0,0,0,.6), rgba(0,0,0,.6)), url('<%= image_path("cinema.jpg") %>')">
+  <h1>Save any kind of movies</h1>
+  <p><%= @lists.sample&.name %></p>
+</div>
+
+<div class="page-container">
+  <div class="page-header">
+    <h2>My Lists</h2>
+    <%= link_to "Create a movie list", new_list_path, class: "btn-green" %>
+  </div>
+
+  <div class="cards">
+    <% @lists.each do |list| %>
+      <%= link_to list_path(list), class: "list-card",
+            style: "background-image: linear-gradient(rgba(0,0,0,.4), rgba(0,0,0,.4)), url('#{list.cover}')" do %>
+        <span><%= list.name %></span>
+      <% end %>
+    <% end %>
+  </div>
+</div>

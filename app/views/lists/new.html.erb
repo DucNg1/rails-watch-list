@@ -1,0 +1,7 @@
+<h1>New list</h1>
+
+<%= simple_form_for @list do |f| %>
+  <%= f.input :name %>
+  <%= f.input :image_url, label: "Image URL" %>
+  <%= f.button :submit, "Create list", class: "btn-green" %>
+<% end %>
