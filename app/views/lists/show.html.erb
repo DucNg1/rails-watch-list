@@ -4,10 +4,6 @@
 </div>
 
 <div class="page-container">
-  <div class="page-header page-header-right">
-    <%= link_to "Delete list", list_path(@list), class: "delete",
-          data: { turbo_method: :delete, turbo_confirm: "Delete this list and its bookmarks?" } %>
-  </div>
 
   <%= simple_form_for [@list, @bookmark] do |f| %>
     <%= f.association :movie, label_method: :title, value_method: :id %>
